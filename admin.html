@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="admin.js" defer></script>
+    <style>
+        /* Style for the header */
+        header {
+            background: rgba(255, 255, 255, 0.8); /* Translucent white background */
+            padding: 20px; /* Add padding */
+            border-radius: 10px; /* Rounded corners */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+        }
+    
+        h1 {
+            margin: 0; /* Remove margin */
+            color: #333; /* Dark color for better visibility */
+        }
+    
+        /* Styling for the "Manage Menu" section */
+        .menu-list {
+            display: flex; /* Use flexbox for alignment */
+            flex-wrap: wrap; /* Allow wrapping of items */
+            justify-content: center; /* Center items */
+            margin-top: 20px; /* Add some space */
+        }
+    
+        /* Style for the form */
+        .form-group input, .form-group textarea {
+            border-radius: 5px; /* Rounded corners for inputs */
+        }
+    
+        /* Add some custom button styles */
+        .btn-custom {
+            background-color: #7b5e57; /* Brown color */
+            color: white; /* White text */
+        }
+    
+        .btn-custom:hover {
+            background-color: #6b4c4c; /* Darker brown on hover */
+        }
+    
+        /* Style for the Current Menu heading */
+        .current-menu-title {
+            color: white; /* Change to white */
+            text-align: center; /* Center text */
+        }
+    
+        /* Styles for menu items */
+        .menu-item {
+            background: rgba(255, 255, 255, 0.8); /* Background similar to the bill */
+            border-radius: 10px; /* Rounded corners */
+            padding: 15px; /* Padding inside the item */
+            margin: 10px; /* Space between items */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
+            width: calc(33.333% - 20px); /* Set width for three columns with margin */
+            box-sizing: border-box; /* Include padding and border in element's total width */
+        }
+    
+        @media (max-width: 768px) {
+            .menu-item {
+                width: calc(50% - 20px); /* Two items per row on smaller screens */
+            }
+        }
+    
+        @media (max-width: 480px) {
+            .menu-item {
+                width: calc(100% - 20px); /* One item per row on very small screens */
+            }
+        }
+    </style>
+    
+</head>
+<body>
+    <header class="text-center py-4">
+        <h1>Admin Dashboard</h1>
+        <button class="btn btn-danger" onclick="logout()">Logout</button>
+    </header>
+    <section class="container mt-4">
+        <h2 class="text-center">Manage Menu</h2>
+        <form id="add-menu-form" class="mb-4">
+            <div class="form-group">
+                <input type="text" class="form-control" id="item-name" placeholder="Item Name" required>
+            </div>
+            <div class="form-group">
+                <input type="number" class="form-control" id="item-price" placeholder="Price" required>
+            </div>
+            <div class="form-group">
+                <textarea class="form-control" id="item-description" placeholder="Description" rows="3" required></textarea>
+            </div>
+            <div class="form-group">
+                <input type="file" class="form-control" id="item-image" accept="image/*" required>
+            </div>
+            <button type="button" class="btn btn-custom" onclick="addMenuItem()">Add Item</button>
+        </form>
+
+        <h3 class="current-menu-title">Current Menu Items</h3>
+
+        <div class="row menu-list">
+            <!-- Menu items will be loaded here by JavaScript -->
+        </div>
+    </section>
+    <script>
+        function logout() {
+            localStorage.removeItem('userSession');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

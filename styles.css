@@ -1,0 +1,52 @@
+/* Background for all pages */
+body {
+    background: url('images/canteen.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh; /* Make sure the background covers the whole viewport height */
+}
+
+/* Specific color for h1 headings on the login page */
+h1 {
+    color: white; /* Ensure h1 text is white on the login page */
+}
+
+/* Change color for Available Menu text */
+h2 {
+    color: white; /* Set the color of the Available Menu heading to white */
+}
+
+/* Default text color for other elements */
+.menu-item p {
+    color: black; /* Set description color to black for menu items */
+}
+
+/* Styling for the login form */
+.login-form {
+    background: rgba(255, 255, 255, 0.8); /* Slightly transparent background for the form */
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h2, h3 {
+    margin-bottom: 1rem;
+}
+
+.menu-list {
+    margin-top: 1rem;
+}
+
+.menu-item {
+    margin: 1rem;
+    padding: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.menu-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}

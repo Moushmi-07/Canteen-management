@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canteen Menu</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="scripts.js" defer></script>
+    <style>
+        /* Style for the header */
+        header {
+            background: rgba(255, 255, 255, 0.8); /* Translucent white background */
+            padding: 20px; /* Add padding */
+            border-radius: 10px; /* Rounded corners */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+        }
+
+        h1 {
+            margin: 0; /* Remove margin */
+            color: #333; /* Dark color for better visibility */
+        }
+
+        /* Styling for the "Available Menu" section */
+        .menu-list {
+            display: flex; /* Use flexbox for alignment */
+            flex-wrap: wrap; /* Allow wrapping of items */
+            justify-content: center; /* Center items */
+            margin-top: 20px; /* Add some space */
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.8); /* Background similar to the bill */
+            border-radius: 10px; /* Rounded corners */
+            padding: 15px; /* Padding inside the item */
+            margin: 10px; /* Space between items */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow */
+            width: calc(33.333% - 20px); /* Set width for three columns with margin */
+            box-sizing: border-box; /* Include padding and border in element's total width */
+        }
+
+        /* Style for the "Your Cart" heading */
+        .cart-title {
+            color: white; /* Change to white */
+            text-align: center; /* Center the cart title */
+        }
+
+        /* Custom styles for brown buttons */
+        .btn-brown {
+            background-color: #7B3F00; /* Brown color */
+            color: white; /* White text color */
+        }
+
+        .btn-brown:hover {
+            background-color: #5C2A00; /* Darker brown on hover */
+        }
+
+        /* Centering styles */
+        .checkout-container {
+            text-align: center; /* Center content */
+            margin-top: 20px; /* Space above the checkout button */
+        }
+
+        .btn-checkout {
+            font-size: 1.25rem; /* Increase font size */
+            padding: 10px 20px; /* Increase padding */
+        }
+        .menu-item .card {
+        background: rgba(255, 255, 255, 0.8); /* Translucent white background */
+        border: none; /* Remove default border */
+        border-radius: 10px; /* Rounded corners */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+    }
+    @media (max-width: 768px) {
+            .menu-item {
+                width: calc(50% - 20px); /* Two items per row on smaller screens */
+            }
+        }
+    
+        @media (max-width: 480px) {
+            .menu-item {
+                width: calc(100% - 20px); /* One item per row on very small screens */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="text-center py-4">
+        <h1>Welcome to the Canteen</h1>
+        <button class="btn btn-brown" onclick="logout()">Logout</button>
+    </header>
+    <section class="container mt-4">
+        <h2 class="text-center">Available Menu</h2>
+        <div class="menu-list row">
+            <!-- Menu items will be loaded here by JavaScript -->
+        </div>
+        <h3 class="mt-4 cart-title">Your Cart</h3>
+        <ul id="cart-items" class="list-group mb-4"></ul>
+        <div class="checkout-container">
+            <button class="btn btn-brown btn-checkout" onclick="checkout()">Checkout</button>
+        </div>
+    </section>
+    <script>
+        function logout() {
+            // Clear any user data, like session or local storage
+            localStorage.removeItem('userSession');
+            // Redirect to index.html (the login page)
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
